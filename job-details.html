@@ -19,10 +19,12 @@
     .job-panel{max-width:900px;margin:0 auto;padding:clamp(22px,4vw,38px);border:1px solid var(--jd-line);border-radius:14px;background:#fff;box-shadow:0 8px 28px rgba(11,20,38,.045)}
     .job-meta{display:flex;flex-wrap:wrap;gap:9px;margin:18px 0 24px}
     .job-meta span{padding:7px 11px;border-radius:6px;background:var(--jd-paper);color:#384152;font-size:.88rem}
-    .job-content{margin-top:25px}
-    .job-content h2{margin-bottom:9px;color:var(--jd-navy);font-size:1.25rem}
-    .job-content p{white-space:pre-line;line-height:1.8}
-    .job-content ul{padding-left:22px;line-height:1.8}
+    .job-content{margin-top:18px}
+    .job-content h2{margin:0 0 7px;color:var(--jd-navy);font-size:1.2rem}
+    .job-content p{margin:0;white-space:pre-line;line-height:1.55}
+    .job-content ul{margin:0;padding-left:21px;line-height:1.55}
+    .job-content li{margin:0 0 5px;padding-left:2px}
+    .job-content li:last-child{margin-bottom:0}
     .job-actions{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:30px;padding-top:24px;border-top:1px solid var(--jd-line)}
     .job-status{padding:18px;border-radius:9px;background:var(--jd-paper);color:#384152}
     .job-status[hidden],.application-area[hidden]{display:none!important}
@@ -159,9 +161,21 @@
       section.className="job-content";
       const h=document.createElement("h2");
       h.textContent=heading;
-      const p=document.createElement("p");
-      p.textContent=text;
-      section.append(h,p);
+      const lines=text.split(/\\r?\\n/).map(line=>line.trim()).filter(Boolean);
+      section.appendChild(h);
+      if(lines.length>1){
+        const list=document.createElement("ul");
+        lines.forEach(line=>{
+          const item=document.createElement("li");
+          item.textContent=line.replace(/^(?:[•*\\-–—]|\\d+[.)])\\s*/,"");
+          list.appendChild(item);
+        });
+        section.appendChild(list);
+      }else{
+        const p=document.createElement("p");
+        p.textContent=text;
+        section.appendChild(p);
+      }
       description.appendChild(section);
     }
     function validWebUrl(value){
