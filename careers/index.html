@@ -373,14 +373,34 @@
   }
 
   function createApplicationUrl(vacancy) {
+    // 1. Use the external application link from the Google Sheet when provided.
+    const externalLink = String(vacancy.applicationLink || "").trim();
+
+    if (externalLink) {
+      try {
+        const externalUrl = new URL(externalLink);
+
+        // Only allow standard web links.
+        if (externalUrl.protocol === "https:" || externalUrl.protocol === "http:") {
+          return externalUrl.toString();
+        }
+      } catch (error) {
+        console.warn("Invalid external application link for vacancy:", vacancy.id, error);
+      }
+    }
+
+    // 2. If the external link is blank or invalid, use the existing Apps Script form.
     const vacancyId = String(vacancy.id || "").trim();
     const title = String(vacancy.title || "").trim();
+
     if (!vacancyId || !title) return "";
-    const url = new URL(APPS_SCRIPT_URL);
-    url.searchParams.set("view", "job");
-    url.searchParams.set("vacancyId", vacancyId);
-    url.searchParams.set("title", title);
-    return url.toString();
+
+    const fallbackUrl = new URL(APPS_SCRIPT_URL);
+    fallbackUrl.searchParams.set("view", "job");
+    fallbackUrl.searchParams.set("vacancyId", vacancyId);
+    fallbackUrl.searchParams.set("title", title);
+
+    return fallbackUrl.toString();
   }
 
   function addDetail(parent, label, value, fallback) {
@@ -490,6 +510,6 @@
 })();
 </script>
 
-  <script src="../client-logos.js" defer></script>
+<script src="../client-logos.js" defer></script>
 </body>
 </html>
