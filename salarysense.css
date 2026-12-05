@@ -640,3 +640,16 @@ footer a:hover {
   .site-footer .cols { grid-template-columns: 1fr; gap: 22px; }
   .site-footer { padding-bottom: 32px; }
 }
+
+
+/* Compact shared corporate footer to match the main website */
+.site-footer { padding: 30px 0 20px !important; }
+.site-footer .cols { gap: 20px; }
+.site-footer p { margin-bottom: .55em; }
+.site-footer li { margin: .22em 0; }
+.site-footer .social-area { margin-top: 18px; padding-top: 15px; }
+.site-footer .social-heading { margin-bottom: 9px; }
+.site-footer .social-links { gap: 14px; }
+.site-footer .social-links a { gap: 0; }
+.site-footer .social-icon { width: 26px; height: 26px; }
+@media (max-width: 640px) { .site-footer { padding: 26px 0 18px !important; } .site-footer .cols { gap: 15px; } .site-footer .social-icon { width: 24px; height: 24px; } }
