@@ -333,33 +333,7 @@ header .brand-descriptor {
     </div>
   </section>
 
-  <!-- CLIENTS -->
-  <section class="sec">
-    <div class="wrap">
-      <h2>Organisations we have worked with</h2>
-
-      <p class="lead">
-        Our experience spans consumer brands, technology and automotive businesses.
-        We bring a practical understanding of the people needs that support
-        organisations across different sectors.
-      </p>
-
-      <div class="marq-wrap">
-        <div class="marq" role="group" data-client-logo-marquee
-          aria-label="Organisations we have worked with">
-
-          <div class="marq-track" aria-live="off"></div>
-        </div>
-
-        <button type="button" class="pm"
-          onclick="const m=this.closest('.marq-wrap').querySelector('.marq');m.classList.toggle('paused');this.textContent=m.classList.contains('paused')?'Resume scrolling':'Pause scrolling';this.setAttribute('aria-pressed',m.classList.contains('paused'))"
-          aria-pressed="false">
-          Pause scrolling
-        </button>
-      </div>
-    </div>
-  </section>
-
+  <!-- CLIENTS MOVED INTO AT-A-GLANCE -->
   <!-- PROCESS -->
   <section class="sec dark">
     <div class="wrap split">
@@ -434,6 +408,16 @@ header .brand-descriptor {
         <div>
           <strong>Nigeria</strong>
           <span style="color:var(--grey)">Primary market</span>
+        </div>
+      </div>
+
+      <div class="clients-at-glance" style="margin-top:34px;padding-top:28px;border-top:1px solid var(--line)">
+        <h3>Organisations we have worked with</h3>
+        <p class="lead">Our experience spans consumer brands, technology and automotive businesses.</p>
+        <div class="marq-wrap">
+          <div class="marq" role="group" data-client-logo-marquee aria-label="Organisations we have worked with">
+            <div class="marq-track" aria-live="off"></div>
+          </div>
         </div>
       </div>
     </div>
