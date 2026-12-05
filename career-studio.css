@@ -866,3 +866,22 @@
   }
 
 }
+
+
+/* Compact page rhythm while preserving the Career Studio workspace */
+.career-studio { padding: 46px 18px 58px; }
+.cs-hero { margin-bottom: 26px; }
+.cs-hero h1 { margin: 10px 0 12px; }
+.cs-hero-points { margin-top: 15px; }
+.cs-upload-panel { padding: 26px; }
+.cs-panel-heading { margin-bottom: 19px; }
+.cs-upload-control { margin-bottom: 15px; }
+.cs-consent { margin: 16px 0 12px; }
+.cs-workspace { margin-top: 30px; }
+.cs-workspace-header { margin-bottom: 16px; }
+.cs-chat-heading { padding: 20px 22px 17px; }
+.cs-download { margin-top: 16px; padding: 20px 22px; }
+.cs-session-management { margin-top: 16px; padding: 13px 0; }
+.cs-information { margin-top: 44px; }
+@media (max-width: 760px) { .career-studio { padding: 38px 16px 48px; } .cs-upload-panel { padding: 22px; } }
+@media (max-width: 520px) { .career-studio { padding: 30px 13px 42px; } .cs-hero { margin-bottom: 22px; } .cs-upload-panel { padding: 19px 16px; } .cs-workspace { margin-top: 26px; } .cs-chat-heading { padding: 17px 15px; } .cs-information { margin-top: 34px; } }
