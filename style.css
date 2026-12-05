@@ -1397,3 +1397,23 @@ nav .nav-services .nav-submenu a { padding: 8px 10px; line-height: 1.3; }
   footer .social-area { margin-top: 16px; padding-top: 14px; }
   footer .social-icon { width: 24px; height: 24px; }
 }
+
+
+/* SERVICES MENU: open immediately on pointer hover and keep the pointer path continuous. */
+@media (min-width: 1201px) {
+  nav > ul > li.nav-services,
+  nav > ul > li.nav-services > details { position: relative; }
+  nav > ul > li.nav-services > details > .nav-submenu {
+    top: 100% !important;
+    margin-top: 0 !important;
+  }
+  nav > ul > li.nav-services:hover > details > .nav-submenu,
+  nav > ul > li.nav-services:focus-within > details > .nav-submenu,
+  nav > ul > li.nav-services > details:hover > .nav-submenu,
+  nav > ul > li.nav-services > details:focus-within > .nav-submenu {
+    display: block !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    pointer-events: auto !important;
+  }
+}
