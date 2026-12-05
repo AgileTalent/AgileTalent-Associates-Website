@@ -602,3 +602,41 @@ footer a:hover {
     font-size: 12px;
   }
 }
+
+
+/* Shared AgileTalent corporate footer for the SalarySense utility page */
+.site-footer {
+  padding: 44px 0 28px;
+  background: #0B1426;
+  color: #C3CAD9;
+  text-align: left;
+  font-size: .95rem;
+  line-height: 1.7;
+}
+.site-footer .wrap {
+  width: 100%;
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 0 clamp(20px, 5vw, 48px);
+}
+.site-footer .cols {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: 28px;
+}
+.site-footer p { margin: 0 0 1em; font-size: 1rem; }
+.site-footer h2 { margin: 0 0 .6em; color: #fff; font-size: 1rem; }
+.site-footer ul { margin: 0; padding: 0; list-style: none; }
+.site-footer li { margin: .4em 0; }
+.site-footer a { color: inherit; text-decoration-color: #F2B705; text-underline-offset: 3px; }
+.site-footer a:hover { color: #fff; }
+.site-footer .social-area { margin-top: 28px; padding-top: 22px; border-top: 1px solid #243256; }
+.site-footer .social-heading { margin: 0 0 14px; color: #fff; font-size: 1rem; }
+.site-footer .social-links { display: flex; align-items: center; gap: 18px; }
+.site-footer .social-links a { display: flex; flex-direction: row; align-items: center; gap: 8px; min-width: 0; font-size: .9rem; font-weight: 600; text-decoration: none; }
+.site-footer .social-icon { display: block; width: 30px; height: 30px; }
+.site-footer .wrap > p[style*="margin-top"] { margin-top: 22px !important; margin-bottom: 0 !important; }
+@media (max-width: 760px) {
+  .site-footer .cols { grid-template-columns: 1fr; gap: 22px; }
+  .site-footer { padding-bottom: 32px; }
+}
