@@ -42,4 +42,6 @@
   <url>
     <loc>https://agiletalentassociates.com/salarysense/</loc>
   </url>
+  <url><loc>https://agiletalentassociates.com/solutions/ess/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://agiletalentassociates.com/solutions/procurement/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
 </urlset>
