@@ -1268,6 +1268,18 @@ nav .nav-services .nav-submenu a[aria-current="page"] {
   background: #1b2a47;
   color: #fff;
 }
+/* Desktop: keep the Services submenu hidden until hover or keyboard focus.
+   Mobile/tablet: retain the native tap-to-expand disclosure below. */
+@media (min-width: 1201px) {
+  nav .nav-services details:not(:hover):not(:focus-within) .nav-submenu {
+    display: none !important;
+  }
+  nav .nav-services details:hover .nav-submenu,
+  nav .nav-services details:focus-within .nav-submenu {
+    display: block;
+  }
+}
+
 @media (max-width: 1200px) {
   nav .nav-services summary {
     padding: 14px 0;
