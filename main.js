@@ -32,7 +32,9 @@ const SERVICES = [
   { id: "payroll", t: "SME Payroll and HR Administration" },
   { id: "performance", t: "Performance Management and Workforce Effectiveness" },
   { id: "learning", t: "Learning and Development" },
-  { id: "advisory", t: "HR Advisory and Business Support" }
+  { id: "advisory", t: "HR Advisory and Business Support" },
+  { id: "ess-demo", t: "Employee Self-Service (ESS)" },
+  { id: "procurement-quotation", t: "Agile Procurement" }
 ];
 
 /* RESPONSIVE NAVIGATION */

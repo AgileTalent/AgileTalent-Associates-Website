@@ -1198,3 +1198,93 @@ section:not(.hero):not(.about-hero):not(.services-hero):not(.recruit-hero):not(.
     padding-bottom: 30px !important;
   }
 }
+
+
+/* CONSOLIDATED SERVICES NAVIGATION */
+nav > ul > li.nav-services {
+  position: relative;
+}
+nav .nav-services details {
+  position: relative;
+}
+nav .nav-services summary {
+  display: block;
+  padding: 10px 7px;
+  border-bottom: 2px solid transparent;
+  color: #D6DCEA;
+  font-size: .875rem;
+  font-weight: 500;
+  line-height: 1.4;
+  cursor: pointer;
+  list-style: none;
+  white-space: nowrap;
+}
+nav .nav-services summary::-webkit-details-marker {
+  display: none;
+}
+nav .nav-services summary::after {
+  content: "⌄";
+  display: inline-block;
+  margin-left: 6px;
+  color: var(--gold);
+  font-size: .85rem;
+}
+nav .nav-services summary:hover,
+nav .nav-services summary[aria-current="page"] {
+  color: #fff;
+  border-bottom-color: var(--gold);
+}
+nav .nav-services .nav-submenu {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  z-index: 60;
+  display: none;
+  min-width: 245px;
+  padding: 8px;
+  border: 1px solid #2a3958;
+  border-radius: 6px;
+  background: #101d35;
+  box-shadow: 0 14px 32px rgba(0,0,0,.25);
+  white-space: normal;
+}
+nav .nav-services details[open] .nav-submenu {
+  display: block;
+}
+nav .nav-services .nav-submenu li {
+  width: 100%;
+}
+nav .nav-services .nav-submenu a {
+  padding: 11px 12px;
+  border: 0;
+  border-radius: 4px;
+  color: #D6DCEA;
+  font-size: .86rem;
+  line-height: 1.4;
+  white-space: normal;
+}
+nav .nav-services .nav-submenu a:hover,
+nav .nav-services .nav-submenu a[aria-current="page"] {
+  background: #1b2a47;
+  color: #fff;
+}
+@media (max-width: 1200px) {
+  nav .nav-services summary {
+    padding: 14px 0;
+    border-bottom: 1px solid #1E2C4F;
+  }
+  nav .nav-services .nav-submenu {
+    position: static;
+    min-width: 0;
+    padding: 2px 0 8px 14px;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+  }
+  nav .nav-services .nav-submenu a {
+    padding: 10px 0;
+    border-bottom: 1px solid #1E2C4F;
+    font-size: .9rem;
+  }
+}
