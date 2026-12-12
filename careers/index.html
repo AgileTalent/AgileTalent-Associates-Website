@@ -399,13 +399,23 @@
     return element;
   }
 
-  function createJobDetailsUrl(vacancy) {
-    const vacancyId = String(vacancy.id || "").trim();
-    if (!vacancyId) return "";
+  function slugify(value) {
+    return String(value || "")
+      .normalize("NFD")
+      .replace(/[\\u0300-\\u036f]/g, "")
+      .toLowerCase()
+      .trim()
+      .replace(/[^a-z0-9]+/g, "-")
+      .replace(/^-+|-+$/g, "");
+  }
 
-    const detailsUrl = new URL("/job-details.html", window.location.origin);
-    detailsUrl.searchParams.set("id", vacancyId);
-    return detailsUrl.toString();
+  // Append the unique vacancy ID so identical titles never share a URL.
+  // Example: /job-details.html?inventory-officer--at-2026-006
+  function createJobDetailsUrl(vacancy) {
+    const vacancyId = String(vacancy.id || "").trim().toLowerCase();
+    const titleSlug = slugify(vacancy.title);
+    if (!vacancyId || !titleSlug) return "";
+    return "/job-details.html?" + titleSlug + "--" + encodeURIComponent(vacancyId);
   }
 
   function addDetail(parent, label, value, fallback) {
