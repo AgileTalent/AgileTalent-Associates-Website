@@ -273,9 +273,15 @@
             id="application-frame"
             class="application-frame"
             title="Job application form"
-            loading="lazy"
             referrerpolicy="strict-origin-when-cross-origin">
           </iframe>
+
+          <p id="application-fallback" style="margin-top:16px">
+            If the application form does not appear above,
+            <a id="application-fallback-link" href="#" target="_blank" rel="noopener noreferrer">
+              open the application form in a new tab
+            </a>.
+          </p>
 
         </section>
 
@@ -628,7 +634,7 @@
         return;
       }
 
-      showVacancy(matches[0]);      showVacancy(vacancy);
+      showVacancy(matches[0]);
 
     }
 
@@ -672,7 +678,11 @@
 
         formUrl.searchParams.set("embed", "1");
 
-        applicationFrame.src = formUrl.toString();
+        const applicationUrl = formUrl.toString();
+        applicationFrame.src = applicationUrl;
+
+        const fallbackLink = document.getElementById("application-fallback-link");
+        if (fallbackLink) fallbackLink.href = applicationUrl;
 
       }
 
