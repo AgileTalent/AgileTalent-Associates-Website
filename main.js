@@ -344,7 +344,7 @@ function initContactForm() {
 
         showMessage(
           "Request Form Sent",
-          "Thank you for contacting AgileTalent Associates Limited. If you do not receive a response within 12 hours, please call us on +234 703 678 3875 or contact us via WhatsApp.",
+          "Thank you for contacting AgileTalent Associates Limited. If you do not receive a response within 12 hours, please contact us via WhatsApp at +234 906 478 9293.",
           "mailto:" + SITE.email +
             "?subject=" +
             encodeURIComponent("Service enquiry: " + values.company),
