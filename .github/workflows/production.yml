@@ -42,7 +42,7 @@ jobs:
               "careers/index.html", "insights/index.html", "contact/index.html",
               "career-studio/index.html", "hr-for-smes/index.html",
               "performance-management/index.html", "privacy/index.html",
-              "recruitment-outsourcing/index.html", "salarysense/index.html",
+              "recruitment-outsourcing/index.html", "salarysense/index.html", "procurement/index.html",
               "style.css", "main.js", "career-studio.css", "career-studio.js",
               "salarysense.css", "salarysense.js", "sitemap.xml", "robots.txt",
               "CNAME"
